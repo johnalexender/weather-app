@@ -1,11 +1,178 @@
-.App {
-  text-align: center;
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(to bottom, #1e3c72, #2a5298);
+  margin: 0;
+  padding: 0;
+  color: white;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 20px;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.search-bar input {
+  background-color: rgb(41, 40, 40);
+  padding: 10px;
+  width: 250px;
+  border: none;
+  outline: none;
+  border-radius: 5px 0 0 5px;
+}
+
+.search-bar button {
+  background: #6c63ff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  position: relative;
+}
+
+.search-bar button:hover {
+  background: #5548c8;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 30px 300px 30px 300px;
+}
+
+/* Weather Card */
+.weather-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #222;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  animation: fadeInUp 0.5s ease-in-out;
+}
+
+/* Top Section */
+.card-top {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  height: auto;
+  color: white;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2); /* Overlay for better text contrast */
+}
+
+.card-top-content {
+  position: relative;
+  z-index: 1;
+}
+.left-section {
+  text-align: left;
+}
+
+.right-section {
+  text-align: right;
+}
+
+
+.city-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.time {
+  font-size: 0.9rem;
+}
+
+.weather-desc {
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.temp {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.min-max {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Bottom Section */
+.card-bottom {
+    background: #2c2c2c;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: white;
+    height: 80px;
+    align-items: center;
+}
+/* Footer */
+.footer {
+  background: #111;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
 
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
@@ -36,3 +203,4 @@
     transform: rotate(360deg);
   }
 }
+
